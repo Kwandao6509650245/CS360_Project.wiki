@@ -49,8 +49,8 @@
 > **6. Initial Automate Deployment**: ทีมได้พัฒนา bash script และทดลอง deploy เว็บแอปพลิเคชันแบบ automate บนเครื่องของสมาชิกทุกคน และเขียนคําแนะนําการติดตั้งลงใน README.md ของ repository
 * Toon: เขียน Bash script สำหรับการ deploy แบบ Automate
 * Purk: เขียน Bash script และแก้ไขปัญหาที่เกิดขึ้น เช่น การตั้งค่า environment variables, error ที่เกิดขึ้น
-* Stamp: เขียนขั้นตอนการ deploy แบบ Automate 
-* Got: ตรวจสอบและทดสอบคําแนะนําการติดตั้งที่เขียนขึ้น
+* Stamp, Rurk: เขียนขั้นตอนการ deploy แบบ Automate 
+* Got, Stamp: ตรวจสอบและทดสอบคําแนะนําการติดตั้งที่เขียนขึ้น
 * ทุกคน: ลอง deploy และทดสอบเว็บแอปพลิเคชันด้วย bash script พร้อมนําผลการทดสอบมาอภิปรายในกลุ่ม
 
 
