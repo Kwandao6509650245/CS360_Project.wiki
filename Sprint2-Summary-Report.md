@@ -31,15 +31,15 @@
 > **2. Unit test with react**:
 * ปัญหา: Dependency ไม่ครบ, Test ผ่านแล้วแต่ขึ้น warning ว่า react ไม่ support, 2 ใน 3 tc ใช้ jest.mock คนละแบบกัน, ตอนที่แก้ warning หลัง react ไม่ support สำเร็จ test ไม่ผ่าน, ระหว่าง test จู่  ๆ Dependency บางตัวหาย, data ที่ export จากฟังก์ชัน CreatePetEntry ไม่ตรงกับ data ที่ expect ใน test
 * การแก้ไข: มีการติดตั้ง dependency (babel) เพิ่มเติมในการเขียนTest 
-* ทุกคน: ทดลองรันเทสว่าสามารถทำงานได้ปกติ
+* ทุกคน: ทดลองรันเทสว่าสามารถทำงานได้ปกติและไม่พบ error 
 
 > **3.test ไม่รองรับ window.alert**:
 
 ![image](https://github.com/user-attachments/assets/df246cff-613b-4673-8d3a-fc70c1f84252)
 
 * ปัญหา:เกิด Error: Not implement window.alert ขึ้นขณะรันเทส
-* การแก้ไข: 
-* ทุกคน: ทดลองรันเทสว่าสามารถทำงานได้ปกติ
+* การแก้ไข: ลบ alert function 
+* ทุกคน: ทดลองรันเทสว่าสามารถทำงานได้ปกติ และทดลองใช้หน้าเว็บว่าสามารถทำงานได้ปกติ มีการแจ้งเตือนเมื่อบันทึก/แก้ไข/ลบรายการสัตว์เลี้ยงสำเร็จ
 
 ## **การประเมินผลของทีม** **(Team Evaluation)**
 > **1. การทํางานร่วมกัน**:
