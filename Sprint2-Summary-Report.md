@@ -20,18 +20,34 @@
 
 ## **การวิเคราะห์ปัญหาและการแก้ไข** **(Problem Analysis and Solutions)**
 
-> **1. ปัญหา **:
-* ปัญหา: 
+> **1. Jest didn’t exit one second after the test run has completed**:
+![Image_27-10-2567_BE_at_17 17](https://github.com/user-attachments/assets/883f2ca4-7a27-4a07-89d6-1b8dbfd6899d)
+
+* ปัญหา: workflow ของ integration มันรันไม่ได้จน timeout และเมื่อ build backend ใน branch นี้ เกิดข้อผิดพลาดซึ่งทำให้ไม่สามารถ build backend ได้สำเร็จ
+อาจเป็นเพราะไฟล์ server.js ถูกแก้ไข หรืออาจจะมีไฟล์อื่นๆที่ถูกแก้ไขด้วย
 * การแก้ไข: 
 * ทุกคน: 
+
+> **2. Unit test with react**:
+* ปัญหา: Dependency ไม่ครบ, Test ผ่านแล้วแต่ขึ้น warning ว่า react ไม่ support, 2 ใน 3 tc ใช้ jest.mock คนละแบบกัน, ตอนที่แก้ warning หลัง react ไม่ support สำเร็จ test ไม่ผ่าน, ระหว่าง test จู่  ๆ Dependency บางตัวหาย, data ที่ export จากฟังก์ชัน CreatePetEntry ไม่ตรงกับ data ที่ expect ใน test
+* การแก้ไข: มีการติดตั้ง dependency (babel) เพิ่มเติมในการเขียนTest 
+* ทุกคน: ทดลองรันเทสว่าสามารถทำงานได้ปกติ
+
+> **3.test ไม่รองรับ window.alert**:
+
+![image](https://github.com/user-attachments/assets/df246cff-613b-4673-8d3a-fc70c1f84252)
+
+* ปัญหา:เกิด Error: Not implement window.alert ขึ้นขณะรันเทส
+* การแก้ไข: 
+* ทุกคน: ทดลองรันเทสว่าสามารถทำงานได้ปกติ
 
 ## **การประเมินผลของทีม** **(Team Evaluation)**
 > **1. การทํางานร่วมกัน**:
 * สมาชิกในทีมทำงานร่วมกัน โดยแบ่งหน้าที่กันทำงานแต่ละส่วน ดังนี้
-1.	
-2.	
-3.	
-4.	
+1.Purk: .yml file for GitHub action, implement more features 	
+2.Got: unit test, create Git issues, branch management 
+3.Stamp: README.md file, Git wiki, GitHub secret
+4.Toon: Integration test
 * สมาชิกทีมแต่ละคนมีบทบาทและหน้าที่ที่ชัดเจน และสามารถปฏิบัติหน้าที่ได้ตามกําหนดเวลา เมื่อทำงานเสร็จจะแจ้งลงในกลุ่ม discord เพื่อให้ทุกคนทราบถึงความก้าวหน้า รวมถึงการเลื่อนสถานะ Issue ใน GitHub เพื่อติดตามและสะท้อนสถานะการทำงานอย่างถูกต้อง
 * ทุกคนมีส่วนร่วมในทุกขั้นตอนโดยการตรวจสอบความถูกต้องเมื่อเพื่อนทำงานเสร็จสิ้น ซึ่งช่วยให้แน่ใจว่าทุกอย่างเป็นไปตามมาตรฐานและไม่มีข้อผิดพลาด รวมถึงช่วยกันแลกเปลี่ยนความคิดเห็นและเสนอแนวทางในการแก้ไขปัญหา
 
