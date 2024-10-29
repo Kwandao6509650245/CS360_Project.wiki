@@ -25,12 +25,14 @@
 
 * ปัญหา: workflow ของ integration รันไม่ได้จน timeout และเมื่อ build backend ใน branch นี้ เกิดข้อผิดพลาดซึ่งทำให้ไม่สามารถ build backend ได้สำเร็จ
 อาจเป็นเพราะไฟล์ server.js ถูกแก้ไข หรืออาจจะมีไฟล์อื่นๆที่ถูกแก้ไขด้วย
-* การแก้ไข: 
+* การแก้ไข:
+1.1 ใน jest.config.js เพิ่ม     globalTeardown: '<rootDir>/src/__test__/teardown.js'
+1.2 เพิ่ม teardown.js ลงใน __test__
 * ทุกคน: 
 
 > **2. Unit test with react**:
 * ปัญหา: Dependency ไม่ครบ, Test ผ่านแล้วแต่ขึ้น warning ว่า react ไม่ support, 2 ใน 3 tc ใช้ jest.mock คนละแบบกัน, ตอนที่แก้ warning หลัง react ไม่ support สำเร็จ test ไม่ผ่าน, ระหว่าง test จู่  ๆ Dependency บางตัวหาย, data ที่ export จากฟังก์ชัน CreatePetEntry ไม่ตรงกับ data ที่ expect ใน test
-* การแก้ไข: มีการติดตั้ง dependency (babel) เพิ่มเติมในการเขียนTest 
+* การแก้ไข: มีการติดตั้ง dependency (babel) เพิ่มเติมในการเขียน Test โดยรันคำสั่ง npm install --save-dev @babel/preset-react และ รันคำสั่ง npm install
 * ทุกคน: ทดลองรันเทสว่าสามารถทำงานได้ปกติและไม่พบ error 
 
 > **3.test ไม่รองรับ window.alert**:
