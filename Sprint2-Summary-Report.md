@@ -23,7 +23,7 @@
 > **1. Jest didn’t exit one second after the test run has completed**:
 ![Image_27-10-2567_BE_at_17 17](https://github.com/user-attachments/assets/883f2ca4-7a27-4a07-89d6-1b8dbfd6899d)
 
-* ปัญหา: workflow ของ integration มันรันไม่ได้จน timeout และเมื่อ build backend ใน branch นี้ เกิดข้อผิดพลาดซึ่งทำให้ไม่สามารถ build backend ได้สำเร็จ
+* ปัญหา: workflow ของ integration รันไม่ได้จน timeout และเมื่อ build backend ใน branch นี้ เกิดข้อผิดพลาดซึ่งทำให้ไม่สามารถ build backend ได้สำเร็จ
 อาจเป็นเพราะไฟล์ server.js ถูกแก้ไข หรืออาจจะมีไฟล์อื่นๆที่ถูกแก้ไขด้วย
 * การแก้ไข: 
 * ทุกคน: 
