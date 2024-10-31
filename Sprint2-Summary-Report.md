@@ -12,8 +12,8 @@
 
 ## **การสรุปงานที่ทําใน Sprint** **(Summary of Tasks Completed)**
  ใน Sprint 2 กลุ่มของเราได้ทํางานดังนี้:
-> **1.การพัฒนา features**: ทีมของเราได้พํฒนา features เพิ่มเติมโดยมีการแจ้งเตือนเมื่อทำการเพิ่ม/แก้ไข/ลบรายการสัตว์เลี้ยง 
-* Purk: พัฒนา features การแจ้งเตือนเมื่อทำการเพิ่ม/แก้ไข/ลบรายการสัตว์เลี้ยง รวมถึงการจัดการ input หน้าการแก้ไขสัตว์เลี้ยงให้เหมือนกับหน้าเพิ่มสัตว์เลี้ยง
+> **1.การพัฒนา features**: ทีมของเราได้พํฒนา features เพิ่มเติมโดยมี alert แสดงเมื่อทำการเพิ่ม/แก้ไข/ลบรายการสัตว์เลี้ยง 
+* Purk: พัฒนา features alert แสดงเมื่อทำการเพิ่ม/แก้ไข/ลบรายการสัตว์เลี้ยง รวมถึงการจัดการ input หน้าการแก้ไขสัตว์เลี้ยงให้เหมือนกับหน้าเพิ่มสัตว์เลี้ยง
 * ทุกคน: ทดลองว่า feature ที่พัฒนาขึ้นนั้นสามารถใช้ได้โดยไม่เกิดปัญหา
 
 > **2.สร้าง branches ใหม่**: ทีมของเราได้สร้าง branches ใหม่สำหรับการพัฒนา test ต่างๆใน sprint2
@@ -33,11 +33,13 @@
   * Tests GET /api/pets/:id to fetch a specific pet.
   * Tests DELETE /api/pets/:id to ensure a pet entry is deleted properly.
   * Checks PUT and GET requests for non-existing pet IDs, ensuring proper error responses.
+* Got: ช่วยแก้ไขปัญหา  Jest didn’t exit one second after the test run has completed
+* Stamp: แยกการรัน test เป็นสองฝั่ง unit test, integration test เพื่อแก้ปัญหาเรื่อง .env ของ backend
 * ทุกคน: ลองรันคำสั่ง npm test เพื่อตรวจสอบว่าเทสผ่าน
 
 > **5.พัฒนา GitHub action workflows**: ทีมของเราได้สร้าง GitHub action workflows สำหรับ CI
-* Pruk: พัฒนา GitHub action workflows เพิ่มการบน node หลายเวอร์ชัน, เพิ่มการรันบนหลายระบบปฎิบัติการ
-* Stamp: พัฒนา GitHub action workflows เพิ่ม env ในการรัน test (GitHub secret), เพิ่มการรันบนหลายระบบปฎิบัติการ
+* Purk: พัฒนา GitHub action workflows เพิ่มการบน node หลายเวอร์ชัน, เพิ่มการรันบนหลายระบบปฎิบัติการ
+* Stamp: พัฒนา GitHub action workflows เพิ่ม env ในการรัน test (GitHub secret), เพิ่มการรันบนหลายระบบปฎิบัติการ, add fail-fast: false
 * ทุกคน: ลองpush code, pull request เพื่อตรวจสอบว่า GitHub action workflows สามารถทำงานได้
 
 > **6.เพิ่ม README.md**: 
@@ -55,12 +57,19 @@
 
 * ปัญหา: workflow ของ integration รันไม่ได้จน timeout และเมื่อ build backend ใน branch นี้ เกิดข้อผิดพลาดซึ่งทำให้ไม่สามารถ build backend ได้สำเร็จ
 อาจเป็นเพราะไฟล์ server.js ถูกแก้ไข หรืออาจจะมีไฟล์อื่นๆที่ถูกแก้ไขด้วย
-* การแก้ไข: ใน jest.config.js เพิ่ม globalTeardown: '<rootDir>/src/__test__/teardown.js' และ เพิ่ม teardown.js ลงใน __test__
+* การแก้ไข: ใน jest.config.js Got เพิ่ม globalTeardown: '<rootDir>/src/__test__/teardown.js' และ เพิ่ม teardown.js ลงใน __test__
 * ทุกคน: ตรวจสอบว่าหลังจากแก้ไขแล้ว Github action workflow สามารถรันได้สำเร็จ
 
 > **2. Unit test with react**:
-* ปัญหา: Dependency ไม่ครบ, Test ผ่านแล้วแต่ขึ้น warning ว่า react ไม่ support, 2 ใน 3 tc ใช้ jest.mock คนละแบบกัน, ตอนที่แก้ warning หลัง react ไม่ support สำเร็จ test ไม่ผ่าน, ระหว่าง test จู่  ๆ Dependency บางตัวหาย, data ที่ export จากฟังก์ชัน CreatePetEntry ไม่ตรงกับ data ที่ expect ใน test
-* การแก้ไข: มีการติดตั้ง dependency (babel) เพิ่มเติมในการเขียน Test โดยรันคำสั่ง npm install --save-dev @babel/preset-react และ รันคำสั่ง npm install
+* ปัญหา:
+  - Test ผ่านแต่ขึ้น warning ว่า react ไม่ support
+  - 2 ใน 3 test case ใช้ jest.mock คนละแบบกัน
+  - เมื่อแก้ warning react ไม่ support สำเร็จพบว่ารัน test ไม่ผ่าน
+  - ขณะรัน test มี Dependency บางตัวหาย
+  - data ที่ export จากฟังก์ชัน CreatePetEntry ไม่ตรงกับ data ที่ expect ใน test
+* การแก้ไข: 
+  - Got ติดตั้ง dependency (babel) เพิ่มเติมในการเขียน Test โดยรันคำสั่ง npm install --save-dev @babel/preset-react
+  - รันคำสั่ง npm install
 * ทุกคน: ทดลองรันเทสว่าสามารถทำงานได้ปกติและไม่พบ error 
 
 > **3.test ไม่รองรับ window.alert**:
@@ -68,24 +77,33 @@
 ![image](https://github.com/user-attachments/assets/df246cff-613b-4673-8d3a-fc70c1f84252)
 
 * ปัญหา:เกิด Error: Not implement window.alert ขึ้นขณะรันเทส
-* การแก้ไข: ลบ alert function 
-* ทุกคน: ทดลองรันเทสว่าสามารถทำงานได้ปกติ และทดลองใช้หน้าเว็บว่าสามารถทำงานได้ปกติ มีการแจ้งเตือนเมื่อบันทึก/แก้ไข/ลบรายการสัตว์เลี้ยงสำเร็จ
+* การแก้ไข: Purk ลบ alert function 
+* ทุกคน: ทดลองรันเทสว่าสามารถทำงานได้ปกติ และทดลองใช้หน้าเว็บว่าสามารถทำงานได้ปกติ มี alert แสดงบนหน้าจอเมื่อบันทึก/แก้ไข/ลบรายการสัตว์เลี้ยงสำเร็จ
 
 > **4. integration test**:
-* ปัญหา: เขียน URL สำหรับ API ผิด ทำให้เรียก API ไม่ได้และ Test ไม่ผ่าน เช่น ใช้ get(/api/pets/${createdPet.id})
-* การแก้ไข: ใช้ backticks (`) จัดรูปแบบ URL ที่มีตัวแปร เช่น  /api/pets/${createdPet.id} `
-* ปัญหา: Field บางอันขาดหรือไม่ตรงกับใน Test ทำให้ตอนสร้างข้อมูลมา Test มันไม่ผ่าน เพราะหาค่าที่ต้องการตรวจสอบไม่เจอ
-* การแก้ไข: Recheck Structure ของข้อมูลแต่ละ Field ให้ตรงกับใน Test
+* ปัญหา 1: เขียน URL สำหรับ API ผิด ทำให้เรียก API ไม่ได้และ Test ไม่ผ่าน เช่น ใช้ get(/api/pets/${createdPet.id})
+* การแก้ไข: Toon ใช้ backticks (`) จัดรูปแบบ URL ที่มีตัวแปร เช่น  /api/pets/${createdPet.id} `
+* ปัญหา 2: Field บางอันขาดหรือไม่ตรงกับใน Test ทำให้ตอนสร้างข้อมูลมา Test มันไม่ผ่าน เพราะหาค่าที่ต้องการตรวจสอบไม่เจอ
+* การแก้ไข: Toon Recheck Structure ของข้อมูลแต่ละ Field ให้ตรงกับใน Test
 * ทุกคน: ทดลองรันเทสว่าสามารถทำงานได้ปกติและไม่พบ error 
+
+> **5. GitHub action all failure**:
+* ปัญหา 1: เมื่อมีบาง job fail job อื่นๆที่เหลือจะถูก cancel
+* การแก้ไข: Stamp เพิ่ม fail-fast: false เพื่อให้ job อื่นๆ สามารถทำงานต่อได้แม้ว่า job หนึ่งจะล้มเหลว
+* ปัญหา 2: รันเทสแล้วเกิด error เนื่องจากไม่มี .env ของ backend
+* การแก้ไข: 
+   - Stamp เพิ่ม working-directory: ./backend และติดตั้ง dependencies ของ backend
+   - Stamp แยกการรันทดสอบระหว่าง frontend และ backend
 
 ## **การประเมินผลของทีม** **(Team Evaluation)**
 > **1. การทํางานร่วมกัน**:
 * สมาชิกในทีมทำงานร่วมกัน โดยแบ่งหน้าที่กันทำงานแต่ละส่วน ดังนี้
 1. Purk: .yml file for GitHub action, implement more features 	
-2. Got: unit test, create Git issues, branch management 
+2. Got: unit test, create Git issues, branch management
 3. Stamp: README.md file, Git wiki, GitHub secret
 4. Toon: Integration test
 * สมาชิกในทีมมีบทบาทและความรับผิดชอบที่ชัดเจน และสามารถทำงานได้ตรงตามเวลาที่กำหนด โดยมีการอัปเดตความคืบหน้าผ่านกลุ่ม Discord ทันทีเมื่อเสร็จสิ้นแต่ละงาน รวมถึงการเปลี่ยนสถานะ Issue บน GitHub เพื่อช่วยในการติดตามสถานะของงานอย่างถูกต้อง มีการสื่อสารกันมากขึ้น โดยรวมนั้นการทำงานร่วมกันราบรื่นขึ้นเมื่อเทียบกับ sprint1
+* แม้ว่าจะมีการแบ่งหน้าที่ชัดเจนแล้ว แต่เมื่อมีปัญหาเกิดขึ้นก็จะช่วยกันแก้ไขเสมอ ทำให้ได้ทำงานในหลายๆส่วน และมีความเข้าใจในโปรเจคมากขึ้น
 * สมาชิกทุกคนมีส่วนร่วมในทุกขั้นตอน โดยร่วมกันตรวจสอบความถูกต้องของงานที่เสร็จเสมอ ช่วยยืนยันว่าถูกต้องและไม่มีข้อผิดพลาด อีกทั้งเมื่อมีปัญหาที่ต้องการช่วยเหลือ ทุกคนให้ความร่วมมืออย่างดีในการร่วมกันแก้ไขปัญหา
 
 > **2. การสื่อสาร**:
@@ -96,6 +114,7 @@
 > **1. การทํางานเป็นทีม**:
 * ทีมสามารถทำงานร่วมกันได้อย่างราบรื่น โดยทุกคนทำงานในส่วนของตนเองได้ทันเวลา และมีการร่วมมือกันแก้ไขปัญหา พร้อมทั้งตรวจสอบงานอย่างสม่ำเสมอ
 * ทุกคนมีบทบาทสำคัญในการทำงานร่วมกันมากขึ้น มีการพูดคุยและสื่อสารอย่างสม่ำเสมอ เพื่อให้แน่ใจว่าทุกขั้นตอนการทำงานเป็นไปตามเป้าหมายที่วางไว้
+
 > **2. บทเรียนที่ได้และแผนในการพัฒนาการทํางาน**:
 * ได้ฝึกใช้เครื่องมือสำคัญในการพัฒนาโปรเจกต์ เช่น GitHub Secret, GitHub Action, Jest, Supertest และ Babel ซึ่งช่วยให้ทีมวางแผนการทำงานและพัฒนาโปรเจกต์อย่างมีประสิทธิภาพ รวมถึงเพิ่มความคุ้นเคยและทักษะในการใช้งานเครื่องมือเหล่านี้
 * ฝึกการทำ automate test, unit test, integration test และ CI (Continuous Integration) เพื่อให้การทดสอบและพัฒนาโปรเจกต์เป็นไปอย่างต่อเนื่อง ทำให้สามารถตรวจสอบและปรับปรุงโค้ดได้อย่างรวดเร็ว
