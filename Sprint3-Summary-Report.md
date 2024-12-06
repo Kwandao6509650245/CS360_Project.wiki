@@ -68,6 +68,7 @@
 * ทุกคน: ตรวจสอบว่าหลังจากแก้ไขแล้ว ci-docker workflow สามารถรันได้สำเร็จ
 
 > **2. **:
+![Screenshot_2024-12-06_230258](https://github.com/user-attachments/assets/ea5b4522-f41e-467f-b29a-7b02bbb8e2b0)
 * ปัญหา: cd-docker ส่วนของการสร้าง ec2 มีการ shutdown ตัวเอง
 * การแก้ไข: Purk ลบ instance ที่ไม่ได้ใช้แต่ running อยู่ออกไป
 * ทุกคน: ตรวจสอบว่าหลังลบแล้ว ec2 สามารถสร้างได้แบบปกติ
