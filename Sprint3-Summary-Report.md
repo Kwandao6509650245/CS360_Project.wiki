@@ -39,7 +39,7 @@
 * ทุกคน: ลอง push code หรือ pull request หรือ manual run เพื่อตรวจสอบว่า cd.yml รันผ่าน
 
 > **6.เพิ่ม README.md**: 
-* Stamp: เพิ่ม table of contents และปรับปรุงเนื้อหาใน sprint3 ซึ่งเกี่ยวกับ CI/CD Pipeline และ แก้ไขจากฝีดแบคที่ได้มาจาก sprint1,2
+* Stamp: เพิ่ม table of contents และปรับปรุงเนื้อหาใน sprint3 ซึ่งเกี่ยวกับ CI/CD Pipeline และ แก้ไขจาก feedback ที่ได้มาจาก sprint1,2
 * ทุกคน: ตรวจสอบว่าข้อมูลถูกต้อง
 
 > **7.Git wiki ใน sprint3**: 
