@@ -36,6 +36,7 @@
 * Toon: พัฒนา cd.yml
 * Purk: แก้ไขในส่วน create EC2 ต่อจาก Toon
 * Stamp: จัดการเกี่ยวกับ images docker(backend & frontend) และ secret ต่างๆ
+* Got: พัฒนา mycd.yml เป็นเวอร์ชันพัฒนา
 * ทุกคน: ลอง push code หรือ pull request หรือ manual run เพื่อตรวจสอบว่า cd.yml รันผ่าน
 
 > **6.เพิ่ม README.md**: 
